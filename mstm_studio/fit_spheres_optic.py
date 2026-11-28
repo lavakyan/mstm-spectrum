@@ -337,12 +337,12 @@ class Fitter(threading.Thread):
             spheres: list of mstm_spectrum.Sphere objects
                 If `None` then MSTM will not be run.
         '''
-        if self.spheres is not None:  # remove parameters of old spheres
-            for i in range(self.spheres.N):
-                self.params.pop('a%02i' % i)
-                self.params.pop('x%02i' % i)
-                self.params.pop('y%02i' % i)
-                self.params.pop('z%02i' % i)
+        # ~ if self.spheres is not None:  # remove parameters of old spheres
+            # ~ for i in range(self.spheres.N):
+                # ~ self.params.pop('a%02i' % i)
+                # ~ self.params.pop('x%02i' % i)
+                # ~ self.params.pop('y%02i' % i)
+                # ~ self.params.pop('z%02i' % i)
         if spheres is not None:
             self.spheres = spheres
             for i in range(self.spheres.N):

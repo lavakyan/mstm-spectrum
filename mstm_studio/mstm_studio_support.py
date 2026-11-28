@@ -63,7 +63,7 @@ def btStartFitClick(event=None):
     if (fitter is None):
         fitter = create_fitter(get_wavelengths(), w.edExpFileName.get())
     fitter.set_scale(float(w.edSpecScale.get()))
-    if w._spr:
+    if w._spr is not None:
         print(f'Will use {w._spr}')
         fitter.set_spr_object(w._spr)
     calc_mode = w.setup_win_app.get_calc_mode()
@@ -72,7 +72,10 @@ def btStartFitClick(event=None):
     update_contributions()
     fitter.set_extra_contributions(contributions,
                           initial_values=get_contributions_params())
-    fitter.set_spheres(copy.deepcopy(spheres))
+    if spheres and (len(spheres) > 0):
+        fitter.set_spheres(copy.deepcopy(spheres))
+    else:
+        fitter.set_spheres(None)
     fitter.set_matrix(get_matrix_material())
 
     # set constraints
@@ -129,7 +132,8 @@ def btPlotExpClick(event=None):
             return
         wls = get_wavelengths()
         scale = get_scale()
-        axs.plot(wls, scale * w._spectrum, 'k-', label='MSTM')
+        if w._spectrum is not None:
+            axs.plot(wls, scale * w._spectrum, 'k-', label='MSTM')
     if fitter is not None:
         axs.plot(fitter.wls, fitter.calc, 'b-', label='fit')
     axs.set_ylabel(calc_mode)
@@ -666,6 +670,8 @@ def btDelSphClick(master=None):
         spheres.delete(i)
         update_spheres_tree()
         btPlotSphClick(master)
+    else:
+        w._spectrum = None  # don't use MSTM
 
 def btPlotSphClick(master=None):
     global w, spheres
@@ -1069,6 +1075,7 @@ def init(top, gui, *args, **kwargs):
     w.setup_matrix_win.withdraw()
 
     w._spectrum = None
+    w._spr = None
 
 def destroy_window():
     # Function which closes the window.
