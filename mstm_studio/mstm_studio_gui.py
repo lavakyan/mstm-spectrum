@@ -203,7 +203,7 @@ class MSTM_studio:
         self.edContribs = []  # actually, it will be the list of lists [[]]
         self.btPlotsContrib = []
         self.contribs_list = ['ConstBkg', 'LinearBkg', 'LorentzBkg',
-            'Mie single', 'Mie LN', 'Spheroid',
+            'Mie single', 'Mie LN', 'Spheroid', 'Chebyshev',
             'Lorentz peak', 'Gauss peak']  # 'Au film', 'bst-3Au/glass']
         self.cbContribMats = []
         self.btContribDistribPlots = []

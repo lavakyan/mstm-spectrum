@@ -23,7 +23,7 @@ from mstm_studio.contributions import (ConstantBackground, LinearBackground,
                            LorentzBackground, LorentzPeak, GaussPeak)
 from mstm_studio.rii_materials import RiiMaterial
 try:
-    from mstm_studio.contrib_spheroid import SpheroidSP
+    from mstm_studio.contrib_spheroid import SpheroidSP, ChebyshevSP
 except ImportError:
     pass
 from mstm_studio.alloy_AuAg import AlloyAuAg
@@ -397,6 +397,8 @@ def cbContribSelect(event=None):
         contributions[idx] = MieLognormSpheresCached(get_wavelengths())
     elif sel_contrib_type == 'Spheroid':
         contributions[idx] = SpheroidSP(get_wavelengths())
+    elif sel_contrib_type == 'Chebyshev':
+        contributions[idx] = ChebyshevSP(get_wavelengths())
     else:
         tkMessageBox.showerror('Error',
             'Not implemented contribution type: %s' % sel_contrib_type)

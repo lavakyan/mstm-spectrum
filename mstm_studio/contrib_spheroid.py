@@ -173,6 +173,9 @@ class ChebyshevSP(SpheroidSP):
         # values[0] -- multiplier
         # values[1] -- size
         n = int(np.round(values[2]))  # poly order
+        if np.abs(n - values[2]) > 0.001:
+            print(f'WARNING: non integer {values[2]} rounded to {n}')
+            values[2] = n
         # print(f'poly order: {n}')
         eps = values[3]  # deformation
         if eps < -0.999:
@@ -195,7 +198,7 @@ class GenChebyshevSP(SpheroidSP):
     Chebyshev shaped particles are rotationally (phi)
     symmetric particles with angular dependence:
 
-    r(θ) = r₀ sum_n [1 + eps Tₙ(cos θ)]
+    r(θ) = r₀ sum_n [1 + epsₙ Tₙ(cos θ)]
 
     where Tₙ(cos θ) is a Chebyshev polynom,
     Tₙ(cos θ) = cos (n θ)
@@ -203,7 +206,7 @@ class GenChebyshevSP(SpheroidSP):
     Parameters:
 
         values: list of parameters `scale`, `size`,
-                deformation parameters
+                deformation parameters epsₙ
 
         Scale is an arbitrary multiplier.
 
