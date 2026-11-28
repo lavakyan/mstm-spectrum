@@ -268,9 +268,11 @@ class MieSingleSphere(Contribution):
             raise Exception('Materials is not set')
         D = np.abs(values[1])
         self.material.D = D
-        # conjugation is required according to the nearfied tests
-        # (different definitions in miepython and mstm)
-        m = np.conj(self.material.get_nk(self.wavelengths)) / self.matrix
+        m = self.material.get_nk(self.wavelengths) / self.matrix
+        if np.imag(m[len(self.wavelengths) // 2]) < 0:
+            # conjugation is required according to the nearfied tests
+            # (different definitions in miepython and mstm)
+            m = np.conj(m)
         # size parameter x = 2 pi R n / wl
         x = np.pi * D / self.wavelengths * self.matrix
         self.qext, self.qsca, self.qback, \
