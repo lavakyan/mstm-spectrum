@@ -31,8 +31,8 @@ class SpheroidSP(MieSingleSphere):
     <https://github.com/TCvanLeth/ScatterPy>
     '''
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, wavelengths=[], name='SPHD'):
+        super().__init__(wavelengths=wavelengths, name=name)
         self.number_of_params = 3
         self.NORDER = 5   # number of harmonics
         self.NGAUSS = 11  # integration points
@@ -163,8 +163,8 @@ class ChebyshevSP(SpheroidSP):
         for strong deformations!
 
     '''
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, wavelengths=[], name='Chebyshev'):
+        super().__init__(wavelengths=wavelengths, name=name)
         self.number_of_params = 4  # scale, size, n, eps
         self.NORDER = 5   # number of harmonics
         self.NGAUSS = 15  # integration points
@@ -222,8 +222,8 @@ class GenChebyshevSP(SpheroidSP):
         Check results with respect to NORDER and NGAUSS
         for strong deformations!
     '''
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
+    def __init__(self, wavelengths=[], name='GChebyshev'):
+        super().__init__(wavelengths=wavelengths, name=name)
         self.number_of_params = 1 + 1 + 10  # scale, size, deformations
         self.NORDER = 5   # number of harmonics
         self.NGAUSS = 15  # integration points

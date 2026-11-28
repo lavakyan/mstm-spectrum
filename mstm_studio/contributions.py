@@ -323,10 +323,9 @@ class MieSingleSphere(Contribution):
                 raise Exception(f'Bad material {material}.\nError: {e}')
             print(material)
         if not changed and self.material:
-            if not np.isclose(material.get_nk(450), self.material.get_nk(450)):
-                if not np.isclose(material.get_nk(550), self.material.get_nk(550)):
-                    if not np.isclose(material.get_nk(650), self.material.get_nk(650)):
-                        return False
+            if np.allclose(material.get_nk([450, 550, 650]),
+                           self.material.get_nk([450, 550, 650])):
+                return False
         self.material = material
         return True
 
